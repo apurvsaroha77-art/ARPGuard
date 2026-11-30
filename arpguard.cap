@@ -1,4 +1,4 @@
-# Run from the project folder:  sudo bettercap -iface <iface> -caplet arpguard.cap
+#sudo bettercap -iface <iface> -caplet arpguard.cap
 net.recon on
 net.probe on
 set ticker.period 5
