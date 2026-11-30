@@ -1,0 +1,6 @@
+# Run from the project folder:  sudo bettercap -iface <iface> -caplet arpguard.cap
+net.recon on
+net.probe on
+set ticker.period 5
+set ticker.commands "!python3 arpguard.py check"
+ticker on

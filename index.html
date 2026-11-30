@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8"><title>ARPGuard</title>
+<style>
+ body{font:15px system-ui;margin:20px;background:#0d1117;color:#e6edf3}
+ #s{display:inline-block;padding:8px 18px;border-radius:20px;font-weight:700;background:#238636}
+ #s.a{background:#da3633} table{border-collapse:collapse;width:100%;margin:8px 0 20px}
+ td,th{border-bottom:1px solid #30363d;padding:6px;text-align:left} .r{color:#f85149;font-weight:700}
+</style></head><body>
+<h2>ARPGuard</h2><span id="s">...</span>
+<h3>Hosts</h3><table><thead><tr><th>IP</th><th>MAC now</th><th>Trusted MAC</th></tr></thead><tbody id="h"></tbody></table>
+<h3>Incidents</h3><table><thead><tr><th>Time</th><th>IP</th><th>Trusted</th><th>Attacker</th><th>Action</th></tr></thead><tbody id="i"></tbody></table>
+<script>
+const e=s=>String(s??'').replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]));
+async function go(){
+ const d=await (await fetch('/api/status')).json(), s=document.getElementById('s');
+ s.textContent=d.alert?'ALERT - ARP SPOOF DETECTED':'SECURE'; s.className=d.alert?'a':'';
+ h.innerHTML=d.hosts.map(x=>`<tr><td>${e(x.ip)}</td><td class="${x.trusted&&x.trusted!=x.mac?'r':''}">${e(x.mac)}</td><td>${e(x.trusted||'-')}</td></tr>`).join('');
+ i.innerHTML=d.incidents.map(x=>`<tr><td>${e(x.time)}</td><td>${e(x.ip)}</td><td>${e(x.trusted)}</td><td class="r">${e(x.attacker)}</td><td>${e(x.action)}</td></tr>`).join('');
+}
+go(); setInterval(go,2000);
+</script></body></html>
