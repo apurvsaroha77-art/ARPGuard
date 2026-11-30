@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""ARPGuard (minimal).  sudo python3 arpguard.py learn | check | watch | serve"""
+"""ARPGuard sudo python3 arpguard.py learn | check | watch | serve"""
 import json, os, re, subprocess, sys, time
 from http.server import BaseHTTPRequestHandler, HTTPServer
 
@@ -10,7 +10,7 @@ BASE, LOG = D + "/baseline.json", D + "/incidents.log"
 def run(*cmd):
     try:
         return subprocess.run(cmd, capture_output=True, text=True).stdout
-    except OSError:  # tool not installed
+    except OSError:
         return ""
 
 
